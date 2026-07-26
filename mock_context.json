@@ -1,0 +1,167 @@
+{
+  "description": "Canned enrichment results used in --demo mode (and whenever Airweave is not configured). Shaped exactly like the simplified Airweave search results: per issue, GitHub code hits, Linear ticket hits, and Slack discussion hits. Entries are matched top-down by substring against the issue text; the entry with no 'match' keywords is the fallback.",
+  "contexts": [
+    {
+      "id": "payment-gateway",
+      "match": ["payment", "stripe", "charge"],
+      "github": [
+        {
+          "title": "services/payments/stripe_gateway.py",
+          "content": "class StripeGateway:\n    TIMEOUT = 30\n\n    def charge_card(self, order):\n        payload = self._build_charge(order)\n        resp = self._post(\"/v1/charges\", payload, timeout=self.TIMEOUT)\n        return Charge.from_response(resp)",
+          "url": "https://github.com/example-org/shop-platform/blob/main/services/payments/stripe_gateway.py#L80-L96",
+          "score": 0.94,
+          "source": "github"
+        },
+        {
+          "title": "services/payments/fallback.py",
+          "content": "def charge_with_fallback(order):\n    try:\n        return primary.charge_card(order)\n    except PaymentGatewayError:\n        return secondary.charge_card(order)  # no circuit breaker here",
+          "url": "https://github.com/example-org/shop-platform/blob/main/services/payments/fallback.py#L21-L33",
+          "score": 0.86,
+          "source": "github"
+        }
+      ],
+      "linear": [
+        {
+          "identifier": "PAY-812",
+          "title": "Stripe capture timeouts under load",
+          "content": "Charges intermittently time out at 30s during peak traffic. Fixed by raising gateway timeout and adding idempotency keys to retries. Shipped in v3.7.2.",
+          "status": "Done",
+          "url": "https://linear.app/example-org/issue/PAY-812",
+          "score": 0.87,
+          "source": "linear"
+        }
+      ],
+      "slack": [
+        {
+          "title": "#payments-eng",
+          "content": "ops-bot: Stripe p99 latency is 28s and climbing since the 09:00 deploy. dana: that is right at our 30s gateway timeout, anything slower will fail captures. priya: rolling back the connection-pool change now, watch ord_* failures.",
+          "url": "https://example.slack.com/archives/C0PAYENG/p1786266000",
+          "score": 0.91,
+          "source": "slack"
+        }
+      ]
+    },
+    {
+      "id": "database-pool",
+      "match": ["queuepool", "psycopg2", "connection slots", "could not connect to server"],
+      "github": [
+        {
+          "title": "core/db/session.py",
+          "content": "engine = create_async_engine(\n    settings.DATABASE_URL,\n    pool_size=20,\n    max_overflow=10,\n    pool_timeout=30,\n    pool_pre_ping=True,\n)",
+          "url": "https://github.com/example-org/shop-platform/blob/main/core/db/session.py#L48-L61",
+          "score": 0.92,
+          "source": "github"
+        }
+      ],
+      "linear": [
+        {
+          "identifier": "ENG-2231",
+          "title": "Right-size Postgres connection limits per pod",
+          "content": "Follow-up from the March incident: audit pool_size * replica count against max_connections and add a saturation alert.",
+          "status": "Done",
+          "url": "https://linear.app/example-org/issue/ENG-2231",
+          "score": 0.58,
+          "source": "linear"
+        }
+      ],
+      "slack": [
+        {
+          "title": "#incidents",
+          "content": "oncall: seeing QueuePool exhaustion on api pods and superuser-only slots on db-primary. marco: pg_stat_activity shows 96/100 connections, mostly idle-in-transaction from sync-worker. oncall: killing the stuck syncs, we need statement timeouts.",
+          "url": "https://example.slack.com/archives/C0INC/p1786266600",
+          "score": 0.93,
+          "source": "slack"
+        }
+      ]
+    },
+    {
+      "id": "api-rate-limits",
+      "match": ["rate limit", "ratelimited", "too many requests", "429"],
+      "github": [
+        {
+          "title": "integrations/common/backoff.py",
+          "content": "def with_backoff(fn, max_attempts=5):\n    for attempt in range(max_attempts):\n        try:\n            return fn()\n        except RateLimitedError as exc:\n            sleep(min(2 ** attempt, exc.retry_after or 60))\n    raise",
+          "url": "https://github.com/example-org/shop-platform/blob/main/integrations/common/backoff.py#L12-L24",
+          "score": 0.88,
+          "source": "github"
+        }
+      ],
+      "linear": [
+        {
+          "identifier": "INT-441",
+          "title": "Adaptive backoff for Microsoft Graph delta sync",
+          "content": "Graph returns 429 on large tenants during initial sync. Implemented token-bucket pacing per connector. Closed after v3.5.",
+          "status": "Done",
+          "url": "https://linear.app/example-org/issue/INT-441",
+          "score": 0.61,
+          "source": "linear"
+        }
+      ],
+      "slack": [
+        {
+          "title": "#eng-integrations",
+          "content": "ravi: reminder that GitHub app installations share one rate-limit bucket, so a single big org can starve the rest. lena: same story with Graph delta queries, we should stagger the 09:15 cron fan-out.",
+          "url": "https://example.slack.com/archives/C0INTEG/p1786265400",
+          "score": 0.84,
+          "source": "slack"
+        }
+      ]
+    },
+    {
+      "id": "pdf-ingestion",
+      "match": ["pdfreaderror", "eof marker", ".pdf"],
+      "github": [
+        {
+          "title": "pipelines/ingest/extract_text.py",
+          "content": "def extract_pdf(buffer):\n    reader = PdfReader(buffer)  # raises PdfReadError on truncated scans\n    return \"\\n\".join(page.extract_text() or \"\" for page in reader.pages)",
+          "url": "https://github.com/example-org/shop-platform/blob/main/pipelines/ingest/extract_text.py#L66-L80",
+          "score": 0.9,
+          "source": "github"
+        }
+      ],
+      "linear": [
+        {
+          "identifier": "DOC-77",
+          "title": "PDF ingestion fails on scanned uploads (EOF marker not found)",
+          "content": "Scanner-produced PDFs are truncated and pypdf rejects them. Plan: OCR fallback plus skip-and-notify instead of failing the whole batch.",
+          "status": "In Progress",
+          "url": "https://linear.app/example-org/issue/DOC-77",
+          "score": 0.92,
+          "source": "linear"
+        }
+      ],
+      "slack": [
+        {
+          "title": "#eng-ingestion",
+          "content": "mira: the EOF-marker PDFs are all from the same flatbed scanner firmware, nothing we can parse. tom: DOC-77 covers the OCR fallback, until then these land in the dead-letter bucket.",
+          "url": "https://example.slack.com/archives/C0INGEST/p1786264200",
+          "score": 0.89,
+          "source": "slack"
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "match": [],
+      "github": [
+        {
+          "title": "core/errors/handler.py",
+          "content": "def handle(error, ctx):\n    logger.error(\"unhandled error\", extra={\"trace_id\": ctx.trace_id})\n    if is_retryable(error):\n        raise Retry(countdown=backoff(ctx.attempt))\n    capture_exception(error)",
+          "url": "https://github.com/example-org/shop-platform/blob/main/core/errors/handler.py#L18-L30",
+          "score": 0.55,
+          "source": "github"
+        }
+      ],
+      "linear": [],
+      "slack": [
+        {
+          "title": "#incidents",
+          "content": "oncall: new error pattern in production logs, no matching runbook yet. dana: share the trace id and I will dig through the deploy diff.",
+          "url": "https://example.slack.com/archives/C0INC/p1786263000",
+          "score": 0.5,
+          "source": "slack"
+        }
+      ]
+    }
+  ]
+}

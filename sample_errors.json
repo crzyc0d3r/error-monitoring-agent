@@ -1,0 +1,129 @@
+{
+  "description": "12 realistic raw production errors for --demo mode. They cluster into 4 issues: payment gateway failures (S1), database connection failures, external API rate limiting, and PDF ingestion errors (known issue, suppressed).",
+  "errors": [
+    {
+      "id": "evt-a1f09c",
+      "timestamp": "2026-07-24T09:12:14Z",
+      "level": "CRITICAL",
+      "message": "PaymentGatewayError: POST /v1/charges to Stripe timed out after 30s (order ord_8f3k2m19, amount 129.99 USD)",
+      "service": "checkout-api",
+      "tenant": "Acme Retail",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/services/payments/stripe_gateway.py\", line 88, in charge_card\n    resp = self._post(\"/v1/charges\", payload, timeout=30)\n  File \"/app/services/payments/http_client.py\", line 41, in _post\n    raise PaymentGatewayError(detail)\nPaymentGatewayError: POST /v1/charges to Stripe timed out after 30s"
+    },
+    {
+      "id": "evt-b2e18d",
+      "timestamp": "2026-07-24T09:14:02Z",
+      "level": "ERROR",
+      "message": "sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00",
+      "service": "api",
+      "tenant": "Acme Retail",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/core/db/session.py\", line 57, in acquire\n    conn = await self._pool.connect()\nsqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out, timeout 30.00"
+    },
+    {
+      "id": "evt-c3d27e",
+      "timestamp": "2026-07-24T09:14:41Z",
+      "level": "ERROR",
+      "message": "PaymentGatewayError: POST /v1/payment_intents to Stripe timed out after 30s (order ord_2c77qd41, amount 349.00 EUR)",
+      "service": "checkout-api",
+      "tenant": "Nordwind Travel",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/services/payments/stripe_gateway.py\", line 114, in create_intent\n    resp = self._post(\"/v1/payment_intents\", payload, timeout=30)\n  File \"/app/services/payments/http_client.py\", line 41, in _post\n    raise PaymentGatewayError(detail)\nPaymentGatewayError: POST /v1/payment_intents to Stripe timed out after 30s"
+    },
+    {
+      "id": "evt-d4c36f",
+      "timestamp": "2026-07-24T09:16:11Z",
+      "level": "ERROR",
+      "message": "github3.exceptions.ForbiddenError: 403 API rate limit exceeded for installation 4471182",
+      "service": "integrations-worker",
+      "tenant": "Nordwind Travel",
+      "environment": "production",
+      "module": "integrations.github.repo_sync",
+      "function": "list_pull_requests",
+      "line": 164
+    },
+    {
+      "id": "evt-e5b450",
+      "timestamp": "2026-07-24T09:16:48Z",
+      "level": "ERROR",
+      "message": "psycopg2.OperationalError: FATAL: remaining connection slots are reserved for non-replication superuser connections",
+      "service": "sync-worker",
+      "tenant": "Globex Logistics",
+      "environment": "production"
+    },
+    {
+      "id": "evt-f6a561",
+      "timestamp": "2026-07-24T09:17:05Z",
+      "level": "CRITICAL",
+      "message": "Payment capture failed: stripe.APIConnectionError: request req_xp91kkt2 timed out; charge for invoice inv-20260724-0091 was not captured",
+      "service": "billing-worker",
+      "tenant": "Kestrel Foods",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/services/payments/capture_job.py\", line 63, in capture_pending\n    gateway.capture(charge_id)\n  File \"/app/services/payments/stripe_gateway.py\", line 141, in capture\n    raise PaymentGatewayError(str(exc))\nPaymentGatewayError: request req_xp91kkt2 timed out"
+    },
+    {
+      "id": "evt-0798a2",
+      "timestamp": "2026-07-24T09:18:27Z",
+      "level": "ERROR",
+      "message": "httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://graph.microsoft.com/v1.0/users/delta'",
+      "service": "integrations-worker",
+      "tenant": "Kestrel Foods",
+      "environment": "production",
+      "module": "integrations.msgraph.delta_sync",
+      "function": "fetch_delta",
+      "line": 210
+    },
+    {
+      "id": "evt-18a7b3",
+      "timestamp": "2026-07-24T09:18:52Z",
+      "level": "ERROR",
+      "message": "pypdf.errors.PdfReadError: EOF marker not found while extracting text from upload scan-contract-0118.pdf",
+      "service": "ingest-worker",
+      "tenant": "Globex Logistics",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/pipelines/ingest/extract_text.py\", line 73, in extract_pdf\n    reader = PdfReader(buffer)\npypdf.errors.PdfReadError: EOF marker not found"
+    },
+    {
+      "id": "evt-29b6c4",
+      "timestamp": "2026-07-24T09:19:33Z",
+      "level": "ERROR",
+      "message": "PaymentGatewayError: fallback processor also timed out; card charge not completed for order ord_99xk1120",
+      "service": "checkout-api",
+      "tenant": "Acme Retail",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/services/payments/stripe_gateway.py\", line 88, in charge_card\n    resp = self._post(\"/v1/charges\", payload, timeout=30)\n  File \"/app/services/payments/fallback.py\", line 29, in charge_with_fallback\n    raise PaymentGatewayError(\"fallback processor also timed out\")\nPaymentGatewayError: fallback processor also timed out"
+    },
+    {
+      "id": "evt-3ac5d5",
+      "timestamp": "2026-07-24T09:20:36Z",
+      "level": "ERROR",
+      "message": "pypdf.errors.PdfReadError: EOF marker not found while extracting text from upload onboarding-packet-2.pdf",
+      "service": "ingest-worker",
+      "tenant": "Globex Logistics",
+      "environment": "production",
+      "stack_trace": "Traceback (most recent call last):\n  File \"/app/pipelines/ingest/extract_text.py\", line 73, in extract_pdf\n    reader = PdfReader(buffer)\npypdf.errors.PdfReadError: EOF marker not found"
+    },
+    {
+      "id": "evt-4bd4e6",
+      "timestamp": "2026-07-24T09:21:19Z",
+      "level": "ERROR",
+      "message": "sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not connect to server: Connection refused. Is the server running on host db-primary.internal and accepting TCP/IP connections on port 5432?",
+      "service": "api",
+      "tenant": "Acme Retail",
+      "environment": "production"
+    },
+    {
+      "id": "evt-5ce3f7",
+      "timestamp": "2026-07-24T09:22:03Z",
+      "level": "ERROR",
+      "message": "slack_sdk.errors.SlackApiError: ratelimited (retry_after=30) while fetching conversations.history for channel c08jk2l9p",
+      "service": "integrations-worker",
+      "tenant": "Nordwind Travel",
+      "environment": "production",
+      "module": "integrations.slack.history_sync",
+      "function": "fetch_history",
+      "line": 92
+    }
+  ]
+}
