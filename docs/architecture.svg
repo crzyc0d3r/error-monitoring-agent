@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="897" height="916" viewBox="0 0 897 916" role="img" aria-labelledby="title description">
+  <title id="title">Error monitoring agent · Architecture and data flow</title>
+  <desc id="description">1 · Fetch → clustering.py normalize + fingerprint 12 raw → 4 issues. clustering.py normalize + fingerprint 12 raw → 4 issues → enrich.py Airweave search. enrich.py Airweave search → GitHub (code files). enrich.py Airweave search → Linear (tickets). enrich.py Airweave search → Slack history (discussions). enrich.py Airweave search → mock_context.json (offline). enrich.py Airweave search → severity.py additive score → S1–S4 alert or suppress + why. severity.py additive score → S1–S4 alert or suppress + why → alert.py Slack webhook (dry-run prints).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+  </defs>
+  <rect x="1" y="1" width="895" height="914" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="829" height="158" rx="17"/>
+    <g class="gray"><path d="M418,166 C418,171.81 418,177.73 418,183.6" class="edge-bg"/><path d="M418,166 C418,171.81 418,177.73 418,183.6" class="edge"/><polygon class="arrow" points="421.61,183.42 418,193.72 414.4,183.42"/></g>
+    <g class="gray"><path d="M418,297.46 C418,308 418,319.17 418,329.8" class="edge-bg"/><path d="M418,297.46 C418,308 418,319.17 418,329.8" class="edge"/><polygon class="arrow" points="421.61,329.6 418,339.9 414.4,329.6"/></g>
+    <g class="gray"><path d="M341.24,420.35 C329.67,427.24 318.2,434.86 308,443 289.85,457.48 272.42,476.21 258.26,493.13" class="edge-bg"/><path d="M341.24,420.35 C329.67,427.24 318.2,434.86 308,443 289.85,457.48 272.42,476.21 258.26,493.13" class="edge"/><polygon class="arrow" points="261.24,495.18 251.94,500.88 255.65,490.62"/></g>
+    <g class="gray"><path d="M507.8,420.46 C519.53,427.14 530.94,434.66 541,443 557.67,456.83 572.58,475.4 584.31,492.39" class="edge-bg"/><path d="M507.8,420.46 C519.53,427.14 530.94,434.66 541,443 557.67,456.83 572.58,475.4 584.31,492.39" class="edge"/><polygon class="arrow" points="587.03,489.97 589.73,500.55 581.02,493.96"/></g>
+    <g class="gray"><path d="M418,420.28 C418,441.16 418,467.42 418,489.73" class="edge-bg"/><path d="M418,420.28 C418,441.16 418,467.42 418,489.73" class="edge"/><polygon class="arrow" points="421.61,489.5 418,499.8 414.4,489.5"/></g>
+    <g class="violet"><path d="M309.41,387.23 C225.63,396.9 114.77,425.03 58,504 40.36,528.54 42.84,545.86 58,572 71.49,595.25 93,613.32 116.15,627.17" class="edge-bg"/><path d="M309.41,387.23 C225.63,396.9 114.77,425.03 58,504 40.36,528.54 42.84,545.86 58,572 71.49,595.25 93,613.32 116.15,627.17" class="edge dash"/><polygon class="arrow" points="117.73,623.92 124.95,632.1 114.2,630.2"/></g>
+    <g class="gray"><path d="M526.76,391.14 C572.11,398.99 623.14,414.11 662,443 709.76,478.52 719.49,516.49 698,572 693.05,584.78 685.5,596.91 676.88,607.96" class="edge-bg"/><path d="M526.76,391.14 C572.11,398.99 623.14,414.11 662,443 709.76,478.52 719.49,516.49 698,572 693.05,584.78 685.5,596.91 676.88,607.96" class="edge"/><polygon class="arrow" points="679.86,610.02 670.48,615.62 674.32,605.4"/></g>
+    <g class="gray"><path d="M611,718.25 C611,728.69 611,739.86 611,750.74" class="edge-bg"/><path d="M611,718.25 C611,728.69 611,739.86 611,750.74" class="edge"/><polygon class="arrow" points="614.61,750.56 611,760.86 607.4,750.56"/></g>
+    <rect fill="var(--cluster)" x="373.5" y="12" width="98" height="34" rx="8"/><text x="422.5" y="34.6" class="head">1 · Fetch</text>
+    <g class="ink"><rect class="node" x="28.5" y="74" width="229" height="68" rx="14"/><circle class="well" cx="59.5" cy="108" r="20"/><use xlink:href="#i-code" transform="translate(46.3,94.8) scale(.55)"/><text x="164" y="114" class="main">sources/sentry.py</text></g>
+    <g class="ink"><rect class="node" x="284.5" y="74" width="267" height="68" rx="14"/><circle class="well" cx="315.5" cy="108" r="20"/><use xlink:href="#i-code" transform="translate(302.3,94.8) scale(.55)"/><text x="439" y="114" class="main">sources/azure_logs.py</text></g>
+    <g class="ink"><rect class="node" x="579" y="70" width="238" height="76" rx="14"/><circle class="well" cx="610" cy="108" r="20"/><use xlink:href="#i-file" transform="translate(596.8,94.8) scale(.55)"/><text x="719" y="102.5" class="main">sources/demo.py</text><text x="719" y="125.5" class="sub">sample_errors.json</text></g>
+    <g class="blue"><rect class="node" x="278.5" y="198" width="279" height="99" rx="14"/><circle class="well" cx="309.5" cy="247.5" r="20"/><use xlink:href="#i-graph" transform="translate(296.3,234.3) scale(.55)"/><text x="439" y="230.5" class="main">clustering.py</text><text x="439" y="253.5" class="sub">normalize + fingerprint</text><text x="439" y="276.5" class="sub">12 raw → 4 issues</text></g>
+    <g class="blue"><rect class="node" x="309.5" y="344" width="217" height="76" rx="14"/><circle class="well" cx="340.5" cy="382" r="20"/><use xlink:href="#i-search" transform="translate(327.3,368.8) scale(.55)"/><text x="439" y="376.5" class="main">enrich.py</text><text x="439" y="399.5" class="sub">Airweave search</text></g>
+    <g class="green"><rect class="node" x="152" y="504" width="146" height="68" rx="14"/><circle class="well" cx="183" cy="538" r="20"/><use xlink:href="#i-db" transform="translate(169.8,524.8) scale(.55)"/><text x="246" y="544" class="main">GitHub</text></g>
+    <g class="green"><rect class="node" x="538" y="504" width="146" height="68" rx="14"/><circle class="well" cx="569" cy="538" r="20"/><use xlink:href="#i-db" transform="translate(555.8,524.8) scale(.55)"/><text x="632" y="544" class="main">Linear</text></g>
+    <g class="green"><rect class="node" x="325" y="504" width="186" height="68" rx="14"/><circle class="well" cx="356" cy="538" r="20"/><use xlink:href="#i-db" transform="translate(342.8,524.8) scale(.55)"/><text x="439" y="544" class="main">Slack history</text></g>
+    <g class="blue"><rect class="node" x="106" y="634.5" width="238" height="68" rx="14"/><circle class="well" cx="137" cy="668.5" r="20"/><use xlink:href="#i-file" transform="translate(123.8,655.3) scale(.55)"/><text x="246" y="674.5" class="main">mock_context.json</text></g>
+    <g class="blue"><rect class="node" x="471" y="619" width="280" height="99" rx="14"/><circle class="well" cx="502" cy="668.5" r="20"/><use xlink:href="#i-code" transform="translate(488.8,655.3) scale(.55)"/><text x="632" y="651.5" class="main">severity.py</text><text x="632" y="674.5" class="sub">additive score → S1–S4</text><text x="632" y="697.5" class="sub">alert or suppress + why</text></g>
+    <g class="blue"><rect class="node" x="506" y="765" width="210" height="99" rx="14"/><circle class="well" cx="537" cy="814.5" r="20"/><use xlink:href="#i-code" transform="translate(523.8,801.3) scale(.55)"/><text x="632" y="797.5" class="main">alert.py</text><text x="632" y="820.5" class="sub">Slack webhook</text><text x="632" y="843.5" class="sub">(dry-run prints)</text></g>
+    <g class="gray"><rect class="pill" x="312" y="447" width="96" height="30" rx="10"/><text x="360" y="467.6" class="badge">code files</text></g>
+    <g class="gray"><rect class="pill" x="579.72" y="447" width="72" height="30" rx="10"/><text x="615.72" y="467.6" class="badge">tickets</text></g>
+    <g class="gray"><rect class="pill" x="422" y="447" width="109" height="30" rx="10"/><text x="476.5" y="467.6" class="badge">discussions</text></g>
+    <g class="violet"><rect class="pill" x="62" y="523" width="72" height="30" rx="10"/><text x="98" y="543.6" class="badge">offline</text></g>
+  </g>
+</svg>
